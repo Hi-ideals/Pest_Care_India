@@ -1,0 +1,441 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  SUPER_ADMIN
+  EDITOR
+  SALES
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ServiceType {
+  RESIDENTIAL
+  COMMERCIAL
+  GENERAL
+}
+
+enum MenuLocation {
+  HEADER
+  FOOTER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum LeadSource {
+  BOOK_A_SURVEY
+  CONTACT_PAGE
+  WHATSAPP
+  PHONE
+  OTHER
+}
+
+// ---------------------------------------------------------------------------
+// Auth / Users
+// ---------------------------------------------------------------------------
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  password    String
+  role        Role     @default(EDITOR)
+  isActive    Boolean  @default(true)
+  lastLoginAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  blogPosts     BlogPost[]
+  media         Media[]
+  assignedLeads Lead[]     @relation("LeadAssignee")
+  leadNotes     LeadNote[]
+
+  @@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Reusable SEO fields are duplicated per model (Prisma has no mixins):
+// metaTitle, metaDescription, metaKeywords, ogImage, canonicalUrl, noIndex, jsonLd
+// ---------------------------------------------------------------------------
+
+model Pest {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  image       String?
+  shortDescription String?
+  description String?
+  commonSigns String?
+  treatment   String?
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  jsonLd          Json?
+
+  faqs Faq[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pests")
+}
+
+model Service {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  type        ServiceType   @default(GENERAL)
+  icon        String?
+  image       String?
+  shortDescription String?
+  description String?
+  features    String[]      @default([])
+  methodology Json?
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  jsonLd          Json?
+
+  faqs          Faq[]
+  leads         Lead[]
+  galleryImages GalleryImage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Location {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  state       String?
+  address     String?
+  phone       String?
+  image       String?
+  description String?
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  jsonLd          Json?
+
+  leads Lead[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("locations")
+}
+
+model BlogCategory {
+  id    String     @id @default(cuid())
+  name  String
+  slug  String     @unique
+  posts BlogPost[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("blog_categories")
+}
+
+model BlogPost {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  excerpt     String?
+  content     String?
+  coverImage  String?
+  tags        String[]      @default([])
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+
+  authorId   String?
+  author     User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  categoryId String?
+  category   BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  jsonLd          Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("blog_posts")
+}
+
+model Faq {
+  id       String        @id @default(cuid())
+  question String
+  answer   String
+  group    String        @default("general") // e.g. general, home, termite-control
+  order    Int           @default(0)
+  status   ContentStatus @default(PUBLISHED)
+
+  pestId    String?
+  pest      Pest?    @relation(fields: [pestId], references: [id], onDelete: SetNull)
+  serviceId String?
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("faqs")
+}
+
+model Testimonial {
+  id          String        @id @default(cuid())
+  name        String
+  designation String?
+  company     String?
+  avatar      String?
+  content     String
+  rating      Int           @default(5)
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model Banner {
+  id       String        @id @default(cuid())
+  page     String        @default("home")
+  title    String
+  subtitle String?
+  image    String
+  ctaText  String?
+  ctaLink  String?
+  order    Int           @default(0)
+  status   ContentStatus @default(DRAFT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("banners")
+}
+
+model GalleryImage {
+  id       String        @id @default(cuid())
+  title    String?
+  image    String
+  category String?
+  order    Int           @default(0)
+  status   ContentStatus @default(DRAFT)
+
+  serviceId String?
+  service   Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("gallery_images")
+}
+
+model Stat {
+  id    String @id @default(cuid())
+  label String
+  value String
+  icon  String?
+  order Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("stats")
+}
+
+model Menu {
+  id       String       @id @default(cuid())
+  location MenuLocation @unique
+  items    MenuItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("menus")
+}
+
+model MenuItem {
+  id       String  @id @default(cuid())
+  label    String
+  url      String
+  order    Int     @default(0)
+  openInNewTab Boolean @default(false)
+
+  menuId String
+  menu   Menu   @relation(fields: [menuId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   MenuItem?  @relation("MenuItemToMenuItem", fields: [parentId], references: [id], onDelete: Cascade)
+  children MenuItem[] @relation("MenuItemToMenuItem")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("menu_items")
+}
+
+// Singleton row (id fixed to "singleton") holding global site/contact config
+model SiteSetting {
+  id              String  @id @default("singleton")
+  siteName        String  @default("Pest Care India")
+  tagline         String  @default("Total Freedom From Pests!")
+  logoUrl         String?
+  faviconUrl      String?
+  phonePrimary    String?
+  phoneSecondary  String?
+  email           String?
+  whatsappNumber  String?
+  address         String?
+  city            String?
+  state           String?
+  pincode         String?
+  mapEmbedUrl     String?
+  facebookUrl     String?
+  instagramUrl    String?
+  twitterUrl      String?
+  linkedinUrl     String?
+  youtubeUrl      String?
+  businessHours   Json?
+  googleAnalyticsId String?
+
+  defaultMetaTitle       String?
+  defaultMetaDescription String?
+  defaultOgImage         String?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// Flexible content for static pages (home intro blocks, about, contact)
+model Page {
+  id      String        @id @default(cuid())
+  slug    String        @unique // e.g. "home", "about", "contact"
+  title   String
+  content Json?
+  status  ContentStatus @default(DRAFT)
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  canonicalUrl    String?
+  noIndex         Boolean  @default(false)
+  jsonLd          Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pages")
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  url          String
+  filename     String
+  originalName String?
+  mimeType     String
+  size         Int
+  width        Int?
+  height       Int?
+  alt          String?
+
+  uploadedById String?
+  uploadedBy   User?   @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@map("media")
+}
+
+model Lead {
+  id           String      @id @default(cuid())
+  name         String
+  phone        String
+  email        String?
+  propertyType ServiceType @default(RESIDENTIAL)
+  message      String?
+  source       LeadSource  @default(BOOK_A_SURVEY)
+  status       LeadStatus  @default(NEW)
+
+  serviceId  String?
+  service    Service?  @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  locationId String?
+  location   Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+
+  assignedToId String?
+  assignedTo   User?   @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  notes LeadNote[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("leads")
+}
+
+model LeadNote {
+  id     String @id @default(cuid())
+  note   String
+
+  leadId String
+  lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  authorId String?
+  author   User?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@map("lead_notes")
+}

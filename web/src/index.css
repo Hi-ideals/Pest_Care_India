@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-blue: #16418f;
+  --color-brand-blue-dark: #0a1f4d;
+  --color-brand-blue-light: #eaf0fb;
+  --color-brand-green: #0f9d58;
+  --color-brand-green-dark: #0b7a44;
+  --color-brand-orange: #0f9d58;
+  --color-brand-red: #e52d27;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-700 antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.section {
+  @apply py-14 md:py-20;
+}
+
+.container-px {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand-orange text-white shadow-md shadow-orange-900/15 hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-lg;
+}
+
+@utility btn-outline {
+  @apply btn border-2 border-brand-blue text-brand-blue hover:-translate-y-0.5 hover:bg-brand-blue hover:text-white;
+}
+
+@utility btn-ghost-light {
+  @apply btn border-2 border-white/70 text-white hover:-translate-y-0.5 hover:bg-white hover:text-brand-blue-dark;
+}
+
+@utility btn-whatsapp {
+  @apply btn border-2 border-[#25D366] text-[#25D366] hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-white;
+}
+
+.heading-eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl;
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.blog-content {
+  @apply space-y-4 text-slate-700;
+}
+
+.blog-content h2 {
+  @apply mt-6 text-xl font-bold text-brand-blue-dark;
+}
+
+.blog-content h3 {
+  @apply mt-4 text-lg font-bold text-brand-blue-dark;
+}
+
+.blog-content ul {
+  @apply list-disc space-y-1 pl-5;
+}
+
+.blog-content a {
+  @apply text-brand-blue underline;
+}
+
+::selection {
+  background-color: var(--color-brand-orange);
+  color: white;
+}

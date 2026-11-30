@@ -1,0 +1,27 @@
+import { z } from 'zod';
+
+export const updateSiteSettingSchema = z.object({
+  siteName: z.string().trim().min(1).optional(),
+  tagline: z.string().optional().nullable(),
+  logoUrl: z.string().optional().nullable(),
+  faviconUrl: z.string().optional().nullable(),
+  phonePrimary: z.string().optional().nullable(),
+  phoneSecondary: z.string().optional().nullable(),
+  email: z.string().email().optional().nullable(),
+  whatsappNumber: z.string().optional().nullable(),
+  address: z.string().optional().nullable(),
+  city: z.string().optional().nullable(),
+  state: z.string().optional().nullable(),
+  pincode: z.string().optional().nullable(),
+  mapEmbedUrl: z.string().optional().nullable(),
+  facebookUrl: z.string().optional().nullable(),
+  instagramUrl: z.string().optional().nullable(),
+  twitterUrl: z.string().optional().nullable(),
+  linkedinUrl: z.string().optional().nullable(),
+  youtubeUrl: z.string().optional().nullable(),
+  businessHours: z.any().optional().nullable(),
+  googleAnalyticsId: z.string().optional().nullable(),
+  defaultMetaTitle: z.string().optional().nullable(),
+  defaultMetaDescription: z.string().optional().nullable(),
+  defaultOgImage: z.string().optional().nullable(),
+});

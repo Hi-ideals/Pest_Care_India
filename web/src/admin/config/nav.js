@@ -1,0 +1,56 @@
+import {
+  LayoutDashboard,
+  Bug,
+  Wrench,
+  MapPin,
+  Newspaper,
+  HelpCircle,
+  Quote,
+  Image,
+  GalleryHorizontal,
+  BarChart3,
+  FileText,
+  Menu as MenuIcon,
+  FolderOpen,
+  Settings,
+  Users,
+  Inbox,
+} from 'lucide-react';
+
+// Shared color tints so the sidebar, dashboard tiles and page headers all
+// agree on "Leads = blue", "Pests = red", etc.
+export const TINTS = {
+  blue: { bg: 'bg-blue-50', text: 'text-blue-600', solid: 'bg-blue-600', ring: 'ring-blue-100' },
+  orange: { bg: 'bg-orange-50', text: 'text-brand-orange', solid: 'bg-brand-orange', ring: 'ring-orange-100' },
+  green: { bg: 'bg-emerald-50', text: 'text-emerald-600', solid: 'bg-emerald-600', ring: 'ring-emerald-100' },
+  red: { bg: 'bg-red-50', text: 'text-brand-red', solid: 'bg-brand-red', ring: 'ring-red-100' },
+  purple: { bg: 'bg-violet-50', text: 'text-violet-600', solid: 'bg-violet-600', ring: 'ring-violet-100' },
+  pink: { bg: 'bg-pink-50', text: 'text-pink-600', solid: 'bg-pink-600', ring: 'ring-pink-100' },
+  teal: { bg: 'bg-teal-50', text: 'text-teal-600', solid: 'bg-teal-600', ring: 'ring-teal-100' },
+  indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', solid: 'bg-indigo-600', ring: 'ring-indigo-100' },
+  cyan: { bg: 'bg-cyan-50', text: 'text-cyan-600', solid: 'bg-cyan-600', ring: 'ring-cyan-100' },
+  amber: { bg: 'bg-amber-50', text: 'text-amber-600', solid: 'bg-amber-500', ring: 'ring-amber-100' },
+  rose: { bg: 'bg-rose-50', text: 'text-rose-600', solid: 'bg-rose-600', ring: 'ring-rose-100' },
+  sky: { bg: 'bg-sky-50', text: 'text-sky-600', solid: 'bg-sky-600', ring: 'ring-sky-100' },
+  fuchsia: { bg: 'bg-fuchsia-50', text: 'text-fuchsia-600', solid: 'bg-fuchsia-600', ring: 'ring-fuchsia-100' },
+  slate: { bg: 'bg-slate-100', text: 'text-slate-600', solid: 'bg-slate-600', ring: 'ring-slate-200' },
+};
+
+export const NAV_ITEMS = [
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, roles: ['SUPER_ADMIN', 'EDITOR', 'SALES'], end: true, tint: 'indigo' },
+  { to: '/admin/leads', label: 'Leads', icon: Inbox, roles: ['SUPER_ADMIN', 'SALES'], tint: 'blue' },
+  { to: '/admin/pests', label: 'Pests', icon: Bug, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'red' },
+  { to: '/admin/services', label: 'Services', icon: Wrench, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'blue' },
+  { to: '/admin/locations', label: 'Locations', icon: MapPin, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'green' },
+  { to: '/admin/blog', label: 'Blog', icon: Newspaper, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'orange' },
+  { to: '/admin/faqs', label: 'FAQs', icon: HelpCircle, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'purple' },
+  { to: '/admin/testimonials', label: 'Testimonials', icon: Quote, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'pink' },
+  { to: '/admin/banners', label: 'Banners', icon: Image, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'cyan' },
+  { to: '/admin/gallery', label: 'Gallery', icon: GalleryHorizontal, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'teal' },
+  { to: '/admin/stats', label: 'Stats', icon: BarChart3, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'amber' },
+  { to: '/admin/pages', label: 'Pages', icon: FileText, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'teal' },
+  { to: '/admin/menus', label: 'Menus', icon: MenuIcon, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'slate' },
+  { to: '/admin/media', label: 'Media Library', icon: FolderOpen, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'fuchsia' },
+  { to: '/admin/settings', label: 'Site Settings', icon: Settings, roles: ['SUPER_ADMIN'], tint: 'rose' },
+  { to: '/admin/users', label: 'Users', icon: Users, roles: ['SUPER_ADMIN'], tint: 'sky' },
+];
