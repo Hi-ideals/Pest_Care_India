@@ -51,7 +51,7 @@ async function seedSiteSettings() {
     where: { id: 'singleton' },
     update: {
       phonePrimary: '6364469651',
-      phoneSecondary: null,
+      phoneSecondary: '7676537903',
       whatsappNumber: '916364469651',
     },
     create: {
@@ -61,7 +61,7 @@ async function seedSiteSettings() {
       logoUrl: '/uploads/logo.png',
       faviconUrl: '/uploads/favicon.png',
       phonePrimary: '6364469651',
-      phoneSecondary: null,
+      phoneSecondary: '7676537903',
       email: 'ppestcareindia@gmail.com',
       whatsappNumber: '916364469651',
       address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
