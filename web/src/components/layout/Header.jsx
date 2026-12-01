@@ -35,7 +35,7 @@ export function Header() {
     // (not against this short <header> box, which would cap how far it can stay stuck).
     <header className="contents">
       {/* Row 1: logo + utility links (sticky only on mobile/tablet, where the dark bar is hidden) */}
-      <div className={`sticky top-0 z-40 border-b border-slate-100 bg-white transition-shadow lg:static ${scrolled ? 'shadow-md lg:shadow-none' : ''}`}>
+      <div className={`sticky top-0 z-40 border-b border-slate-100 bg-gradient-to-r from-sky-100 via-indigo-50 to-emerald-100 transition-shadow lg:static lg:bg-none lg:bg-white ${scrolled ? 'shadow-md lg:shadow-none' : ''}`}>
         <div className="h-1 bg-gradient-to-r from-brand-orange via-brand-blue to-brand-green" />
         <div className="container-px flex items-center justify-between py-2">
           <Link to="/" className="group flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
