@@ -55,39 +55,36 @@ async function seedUsers() {
 }
 
 async function seedSiteSettings() {
+  const siteSettingData = {
+    siteName: 'Pest Care India',
+    tagline: 'Total Freedom From Pests!',
+    logoUrl: '/uploads/logo.png',
+    faviconUrl: '/uploads/favicon.png',
+    phonePrimary: '6364469651',
+    phoneSecondary: '7676537903',
+    email: 'ppestcareindia@gmail.com',
+    whatsappNumber: '916364469651',
+    address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    pincode: '560001',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=Brigade%20Road%20Bengaluru&output=embed',
+    facebookUrl: 'https://facebook.com/pestcareindia',
+    instagramUrl: 'https://instagram.com/pestcareindia',
+    linkedinUrl: 'https://linkedin.com/company/pestcareindia',
+    businessHours: {
+      mondayToSaturday: '9:00 AM - 7:00 PM',
+      sunday: 'Emergency service only',
+    },
+    defaultMetaTitle: 'Pest Care India | Professional Pest Control Services',
+    defaultMetaDescription:
+      'Pest Care India delivers effective, eco-friendly pest management for homes and businesses across India. Fast & reliable service, guaranteed results.',
+  };
+
   await prisma.siteSetting.upsert({
     where: { id: 'singleton' },
-    update: {
-      phonePrimary: '6364469651',
-      phoneSecondary: '7676537903',
-      whatsappNumber: '916364469651',
-    },
-    create: {
-      id: 'singleton',
-      siteName: 'Pest Care India',
-      tagline: 'Total Freedom From Pests!',
-      logoUrl: '/uploads/logo.png',
-      faviconUrl: '/uploads/favicon.png',
-      phonePrimary: '6364469651',
-      phoneSecondary: '7676537903',
-      email: 'ppestcareindia@gmail.com',
-      whatsappNumber: '916364469651',
-      address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
-      city: 'Bengaluru',
-      state: 'Karnataka',
-      pincode: '560001',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=Brigade%20Road%20Bengaluru&output=embed',
-      facebookUrl: 'https://facebook.com/pestcareindia',
-      instagramUrl: 'https://instagram.com/pestcareindia',
-      linkedinUrl: 'https://linkedin.com/company/pestcareindia',
-      businessHours: {
-        mondayToSaturday: '9:00 AM - 7:00 PM',
-        sunday: 'Emergency service only',
-      },
-      defaultMetaTitle: 'Pest Care India | Professional Pest Control Services',
-      defaultMetaDescription:
-        'Pest Care India delivers effective, eco-friendly pest management for homes and businesses across India. Fast & reliable service, guaranteed results.',
-    },
+    update: siteSettingData,
+    create: { id: 'singleton', ...siteSettingData },
   });
 }
 
@@ -171,150 +168,90 @@ async function seedServices() {
 }
 
 async function seedLocations() {
-  const locations = [
-    { slug: 'bengaluru', name: 'Bengaluru', state: 'Karnataka', address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001', phone: '6364469651', featured: true, order: 1 },
-    { slug: 'chennai', name: 'Chennai', state: 'Tamil Nadu', featured: true, order: 2 },
-    { slug: 'hyderabad', name: 'Hyderabad', state: 'Telangana', featured: true, order: 3 },
-    { slug: 'mumbai', name: 'Mumbai', state: 'Maharashtra', featured: false, order: 4 },
-    { slug: 'pune', name: 'Pune', state: 'Maharashtra', featured: false, order: 5 },
-  ];
+  const locations = loadData('locations.json');
 
   for (const location of locations) {
     await prisma.location.upsert({
       where: { slug: location.slug },
-      update: { phone: location.phone },
-      create: {
-        ...location,
-        description: `Pest Care India provides residential and commercial pest control services across ${location.name} and surrounding areas.`,
-        status: ContentStatus.PUBLISHED,
-      },
+      update: location,
+      create: location,
     });
   }
 }
 
 async function seedBlog(authorId) {
-  const category = await prisma.blogCategory.upsert({
-    where: { slug: 'pest-prevention-tips' },
-    update: {},
-    create: { name: 'Pest Prevention Tips', slug: 'pest-prevention-tips' },
-  });
+  const categories = loadData('blog-categories.json');
+  const categoryBySlug = {};
+  for (const cat of categories) {
+    const row = await prisma.blogCategory.upsert({
+      where: { slug: cat.slug },
+      update: cat,
+      create: cat,
+    });
+    categoryBySlug[cat.slug] = row.id;
+  }
 
-  const posts = [
-    {
-      slug: 'five-signs-you-have-a-termite-problem',
-      title: '5 Signs You Have a Termite Problem',
-      excerpt: 'Termites can feed on a structure for years before damage is visible. Here is what to look for.',
-      content:
-        '<p>Termites often go unnoticed for years. Watch for mud tubes along walls, hollow-sounding timber, discarded wings near windows and doors, and blistered or darkened wood.</p><p>If you spot any of these signs, schedule a professional inspection before damage spreads further.</p>',
-    },
-    {
-      slug: 'monsoon-pest-control-checklist',
-      title: 'Monsoon Pest Control Checklist for Your Home',
-      excerpt: 'Humidity and stagnant water during the monsoon create ideal breeding conditions for pests.',
-      content:
-        '<p>The monsoon season brings a spike in mosquito, cockroach and ant activity. Clear stagnant water around your property, seal cracks in walls, and keep food storage areas dry and covered.</p><p>A pre-monsoon pest control visit can prevent a full-blown infestation later in the season.</p>',
-    },
-    {
-      slug: 'why-annual-maintenance-contracts-make-sense',
-      title: 'Why an Annual Maintenance Contract Makes Sense',
-      excerpt: 'Regular scheduled visits are more effective and often more affordable than one-off treatments.',
-      content:
-        '<p>An Annual Maintenance Contract (AMC) keeps your property under continuous protection with scheduled inspections and free call-backs between visits, rather than waiting for an infestation to appear.</p>',
-    },
-  ];
-
-  for (const post of posts) {
+  const posts = loadData('blog-posts.json');
+  for (const { categorySlug, authorEmail, ...post } of posts) {
+    const data = {
+      ...post,
+      publishedAt: post.publishedAt ? new Date(post.publishedAt) : new Date(),
+      authorId,
+      categoryId: categorySlug ? categoryBySlug[categorySlug] : null,
+    };
     await prisma.blogPost.upsert({
       where: { slug: post.slug },
-      update: {},
-      create: {
-        ...post,
-        status: ContentStatus.PUBLISHED,
-        publishedAt: new Date(),
-        authorId,
-        categoryId: category.id,
-        tags: ['pest-control', 'tips'],
-      },
+      update: data,
+      create: data,
     });
   }
 }
 
 async function seedFaqs() {
-  const faqs = [
-    { question: 'Are your pest control treatments safe for children and pets?', answer: 'Yes. We use treatments formulated to be odourless and safe for homes with children and pets when applied as directed.', group: 'home', order: 1 },
-    { question: 'How soon can I book a pest control survey?', answer: 'Most surveys can be scheduled within 24-48 hours of your request through our Book a Survey form or by phone.', group: 'home', order: 2 },
-    { question: 'Do you offer a guarantee on termite treatment?', answer: 'Pre-construction anti-termite treatment carries up to a 10-year guarantee, and post-construction treatment carries a 5-year warranty.', group: 'home', order: 3 },
-    { question: 'Do you serve commercial properties?', answer: 'Yes, we provide pest management programmes for offices, hotels, hospitals, warehouses and factories, including compliance documentation.', group: 'home', order: 4 },
-  ];
+  const faqs = loadData('faqs.json');
 
-  for (const [index, faq] of faqs.entries()) {
+  for (const { pestSlug, serviceSlug, ...faq } of faqs) {
+    const pest = pestSlug ? await prisma.pest.findUnique({ where: { slug: pestSlug } }) : null;
+    const service = serviceSlug ? await prisma.service.findUnique({ where: { slug: serviceSlug } }) : null;
+    const data = { ...faq, pestId: pest?.id || null, serviceId: service?.id || null };
     await prisma.faq.upsert({
-      where: { id: `faq-${index + 1}` },
-      update: {},
-      create: { id: `faq-${index + 1}`, ...faq, status: ContentStatus.PUBLISHED },
+      where: { id: faq.id },
+      update: data,
+      create: { id: faq.id, ...data },
     });
   }
 }
 
 async function seedTestimonials() {
-  const testimonials = [
-    { name: 'Ananya R.', designation: 'Homeowner', company: 'Bengaluru', content: 'The team was punctual, explained the treatment clearly, and the cockroach problem in our kitchen was gone within a week.', rating: 5, featured: true, order: 1 },
-    { name: 'Rakesh Mehta', designation: 'Facility Manager', company: 'Tech Park, Bengaluru', content: 'We switched our office AMC to Pest Care India last year. Their documentation makes our compliance audits far easier.', rating: 5, featured: true, order: 2 },
-    { name: 'Priya Nair', designation: 'Homeowner', company: 'Chennai', content: 'Booked a termite inspection before renovation and they found an active colony we had no idea about. Glad we checked.', rating: 4, featured: true, order: 3 },
-  ];
+  const testimonials = loadData('testimonials.json');
 
   for (const [index, t] of testimonials.entries()) {
+    const id = `testimonial-${index + 1}`;
     await prisma.testimonial.upsert({
-      where: { id: `testimonial-${index + 1}` },
-      update: {},
-      create: { id: `testimonial-${index + 1}`, ...t, status: ContentStatus.PUBLISHED },
+      where: { id },
+      update: t,
+      create: { id, ...t },
     });
   }
 }
 
 async function seedBanners() {
-  const banners = [
-    {
-      id: 'banner-home-1',
-      page: 'home',
-      title: 'Total Freedom From Pests!',
-      subtitle: 'Fast & reliable pest control for homes and businesses across India.',
-      image: '/uploads/banners/home-hero-1.jpg',
-      ctaText: 'Book a Free Survey',
-      ctaLink: '/book-a-survey',
-      order: 1,
-    },
-    {
-      id: 'banner-home-2',
-      page: 'home',
-      title: 'Guaranteed Anti-Termite Treatment',
-      subtitle: 'Up to 10 years guarantee on pre-construction treatment.',
-      image: '/uploads/banners/home-hero-2.jpg',
-      ctaText: 'Explore Services',
-      ctaLink: '/services',
-      order: 2,
-    },
-  ];
+  const banners = loadData('banners.json');
 
-  for (const banner of banners) {
+  for (const { id, ...banner } of banners) {
     await prisma.banner.upsert({
-      where: { id: banner.id },
-      update: {},
-      create: { ...banner, status: ContentStatus.PUBLISHED },
+      where: { id },
+      update: banner,
+      create: { id, ...banner },
     });
   }
 }
 
 async function seedStats() {
-  const stats = [
-    { id: 'stat-1', label: 'Years of Experience', value: '15+', order: 1 },
-    { id: 'stat-2', label: 'Properties Serviced', value: '25,000+', order: 2 },
-    { id: 'stat-3', label: 'Cities Covered', value: '10+', order: 3 },
-    { id: 'stat-4', label: 'Trained Technicians', value: '100+', order: 4 },
-  ];
+  const stats = loadData('stats.json');
 
-  for (const stat of stats) {
-    await prisma.stat.upsert({ where: { id: stat.id }, update: {}, create: stat });
+  for (const { id, ...stat } of stats) {
+    await prisma.stat.upsert({ where: { id }, update: stat, create: { id, ...stat } });
   }
 }
 

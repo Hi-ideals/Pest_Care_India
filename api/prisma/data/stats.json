@@ -1,0 +1,30 @@
+[
+  {
+    "id": "stat-1",
+    "label": "Years of Experience",
+    "value": "18+",
+    "icon": "",
+    "order": 1
+  },
+  {
+    "id": "stat-2",
+    "label": "Properties Serviced",
+    "value": "5,000+",
+    "icon": "",
+    "order": 2
+  },
+  {
+    "id": "stat-3",
+    "label": "Cities Covered",
+    "value": "4+",
+    "icon": "",
+    "order": 3
+  },
+  {
+    "id": "stat-4",
+    "label": "Trained Technicians",
+    "value": "100+",
+    "icon": null,
+    "order": 4
+  }
+]

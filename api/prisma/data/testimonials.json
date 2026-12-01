@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Ananya R.",
+    "designation": "Homeowner",
+    "company": "Bengaluru",
+    "avatar": null,
+    "content": "The team was punctual, explained the treatment clearly, and the cockroach problem in our kitchen was gone within a week.",
+    "rating": 5,
+    "featured": true,
+    "order": 1,
+    "status": "PUBLISHED"
+  },
+  {
+    "name": "Rakesh Mehta",
+    "designation": "Facility Manager",
+    "company": "Tech Park, Bengaluru",
+    "avatar": null,
+    "content": "We switched our office AMC to Pest Care India last year. Their documentation makes our compliance audits far easier.",
+    "rating": 5,
+    "featured": true,
+    "order": 2,
+    "status": "PUBLISHED"
+  },
+  {
+    "name": "Priya Nair",
+    "designation": "Homeowner",
+    "company": "Chennai",
+    "avatar": null,
+    "content": "Booked a termite inspection before renovation and they found an active colony we had no idea about. Glad we checked.",
+    "rating": 4,
+    "featured": true,
+    "order": 3,
+    "status": "PUBLISHED"
+  }
+]

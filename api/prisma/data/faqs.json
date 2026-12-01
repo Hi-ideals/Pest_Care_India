@@ -1,0 +1,72 @@
+[
+  {
+    "id": "faq-1",
+    "question": "What’s the difference between your pre- and post-construction termite warranties?",
+    "answer": "Pre-construction anti-termite treatment comes with a 10-year guarantee, while post-construction treatment carries a 5-year warranty certificate — both backed by proven, tested methods.",
+    "group": "anti-termite-treatment",
+    "order": 1,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": "anti-termite-treatment"
+  },
+  {
+    "id": "faq-2",
+    "question": "Are your pest control treatments safe for children and pets?",
+    "answer": "Yes. We use treatments formulated to be odourless and safe for homes with children and pets when applied as directed.",
+    "group": "home",
+    "order": 1,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": null
+  },
+  {
+    "id": "faq-3",
+    "question": "How fast do bed bug infestations spread?",
+    "answer": "A single female bed bug can lay 3–12 eggs a day, so an infestation can grow from a handful of bugs to a full-blown problem within weeks if left untreated. Early inspection and treatment make a big difference.",
+    "group": "bed-bugs",
+    "order": 1,
+    "status": "PUBLISHED",
+    "pestSlug": "bed-bugs",
+    "serviceSlug": null
+  },
+  {
+    "id": "faq-4",
+    "question": "When do you carry out mosquito fogging?",
+    "answer": "Fogging is most effective in the evenings, when mosquitoes are in their swarming stage. It works especially well for townships, hotels, industrial campuses and stadiums, using chemicals that are approved public-health insecticides.",
+    "group": "mosquito-control",
+    "order": 1,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": "mosquito-control"
+  },
+  {
+    "id": "faq-5",
+    "question": "How soon can I book a pest control survey?",
+    "answer": "Most surveys can be scheduled within 24-48 hours of your request through our Book a Survey form or by phone.",
+    "group": "home",
+    "order": 2,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": null
+  },
+  {
+    "id": "faq-6",
+    "question": "Do you offer a guarantee on termite treatment?",
+    "answer": "Pre-construction anti-termite treatment carries up to a 10-year guarantee, and post-construction treatment carries a 5-year warranty.",
+    "group": "home",
+    "order": 3,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": null
+  },
+  {
+    "id": "faq-7",
+    "question": "Do you serve commercial properties?",
+    "answer": "Yes, we provide pest management programmes for offices, hotels, hospitals, warehouses and factories, including compliance documentation.",
+    "group": "home",
+    "order": 4,
+    "status": "PUBLISHED",
+    "pestSlug": null,
+    "serviceSlug": null
+  }
+]

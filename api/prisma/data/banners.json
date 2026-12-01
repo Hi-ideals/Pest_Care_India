@@ -1,0 +1,24 @@
+[
+  {
+    "id": "banner-home-1",
+    "page": "home",
+    "title": "Total Freedom From Pests!",
+    "subtitle": "Fast & reliable pest control for homes and businesses across India.",
+    "image": "/uploads/hero-bg-festive.webp",
+    "ctaText": "Book Online",
+    "ctaLink": "/book-a-survey",
+    "order": 1,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "banner-home-2",
+    "page": "home",
+    "title": "Guaranteed Anti-Termite Treatment",
+    "subtitle": "Up to 10 years guarantee on pre-construction treatment.",
+    "image": "/uploads/hero-bg-festive.webp",
+    "ctaText": "Book Online",
+    "ctaLink": "/services",
+    "order": 2,
+    "status": "PUBLISHED"
+  }
+]
