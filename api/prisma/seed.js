@@ -1,7 +1,15 @@
-import { PrismaClient, Role, ContentStatus, ServiceType, MenuLocation } from '@prisma/client';
+import { PrismaClient, Role, ContentStatus, MenuLocation } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const prisma = new PrismaClient();
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+function loadData(name) {
+  return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', name), 'utf8'));
+}
 
 const SUPER_ADMIN_NAME = process.env.SUPER_ADMIN_NAME || 'Super Admin';
 const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL || 'admin@pestcareindia.in';
@@ -96,139 +104,52 @@ async function seedMenus() {
   });
 
   const headerItems = [
-    { label: 'Home', url: '/', order: 1 },
-    { label: 'Pests', url: '/pests', order: 2 },
-    { label: 'Residential', url: '/services/residential', order: 3 },
-    { label: 'Commercial', url: '/services/commercial', order: 4 },
-    { label: 'Locations', url: '/locations', order: 5 },
-    { label: 'Blog', url: '/blog', order: 6 },
-    { label: 'About Us', url: '/about', order: 7 },
-    { label: 'Contact', url: '/contact', order: 8 },
+    { id: 'header-1', label: 'Home', url: '/', order: 1 },
+    { id: 'header-2', label: 'Pests', url: '/pests', order: 2 },
+    { id: 'header-3', label: 'Residential', url: '/services/residential', order: 3 },
+    { id: 'header-4', label: 'Commercial', url: '/services/commercial', order: 4 },
+    { id: 'header-5', label: 'Locations', url: '/locations', order: 5 },
+    { id: 'header-6', label: 'Blog', url: '/blog', order: 6 },
+    { id: 'header-7', label: 'About Us', url: '/about', order: 7 },
+    { id: 'header-8', label: 'Contact', url: '/contact', order: 8 },
   ];
 
-  for (const item of headerItems) {
+  for (const { id, ...item } of headerItems) {
     await prisma.menuItem.upsert({
-      where: { id: `header-${item.order}` },
-      update: {},
-      create: { id: `header-${item.order}`, menuId: header.id, ...item },
+      where: { id },
+      update: item,
+      create: { id, menuId: header.id, ...item },
     });
   }
 
   const footerItems = [
-    { label: 'About Us', url: '/about', order: 1 },
-    { label: 'Services', url: '/services', order: 2 },
-    { label: 'Locations', url: '/locations', order: 3 },
-    { label: 'Blog', url: '/blog', order: 4 },
-    { label: 'Book a Survey', url: '/book-a-survey', order: 5 },
-    { label: 'Contact', url: '/contact', order: 6 },
+    { id: 'footer-1', label: 'About Us', url: '/about', order: 1 },
+    { id: 'footer-process', label: 'Our Process', url: '/our-process', order: 2 },
+    { id: 'footer-amc', label: 'AMC Plans', url: '/amc', order: 3 },
+    { id: 'footer-2', label: 'Services', url: '/services', order: 4 },
+    { id: 'footer-3', label: 'Locations', url: '/locations', order: 5 },
+    { id: 'footer-4', label: 'Blog', url: '/blog', order: 6 },
+    { id: 'footer-5', label: 'Book a Survey', url: '/book-a-survey', order: 7 },
+    { id: 'footer-6', label: 'Contact', url: '/contact', order: 8 },
   ];
 
-  for (const item of footerItems) {
+  for (const { id, ...item } of footerItems) {
     await prisma.menuItem.upsert({
-      where: { id: `footer-${item.order}` },
-      update: {},
-      create: { id: `footer-${item.order}`, menuId: footer.id, ...item },
+      where: { id },
+      update: item,
+      create: { id, menuId: footer.id, ...item },
     });
   }
 }
 
 async function seedPests() {
-  const pests = [
-    {
-      slug: 'cockroaches',
-      name: 'Cockroaches',
-      shortDescription: 'Odourless, eco-safe treatments that banish roaches for good.',
-      description:
-        'Cockroaches spread rapidly and contaminate food surfaces. Our technicians use a range of odourless, environment-safe treatments to eliminate roaches from kitchens, pantries and common areas.',
-      commonSigns: 'Droppings near food storage, musty odour, sightings at night.',
-      treatment: 'Gel baiting, targeted spraying and crack-and-crevice treatment.',
-      featured: true,
-      order: 1,
-    },
-    {
-      slug: 'termites',
-      name: 'Termites',
-      shortDescription: 'Pre & post-construction anti-termite treatment with warranty.',
-      description:
-        'Termites can feed on a structure for years before damage is visible. We offer pre-construction soil treatment and post-construction chemical barrier treatment, backed by a written guarantee.',
-      commonSigns: 'Mud tubes on walls, hollow-sounding wood, discarded wings.',
-      treatment: 'Soil treatment, chemical barriers and bait systems with annual inspection.',
-      featured: true,
-      order: 2,
-    },
-    {
-      slug: 'rodents',
-      name: 'Rodents',
-      shortDescription: 'Dual-mechanism control combining trapping and bait stations.',
-      description:
-        'Rats and mice damage property and carry disease. Our rodent control programme combines tamper-proof bait stations, trapping and entry-point sealing for lasting results.',
-      commonSigns: 'Droppings, gnaw marks, scratching sounds in walls or ceilings.',
-      treatment: 'Bait stations, snap/glue traps and rodent-proofing of entry points.',
-      featured: true,
-      order: 3,
-    },
-    {
-      slug: 'mosquitoes',
-      name: 'Mosquitoes',
-      shortDescription: 'Fogging and larviciding that knocks down adults and breeding sites.',
-      description:
-        'Mosquitoes are a year-round nuisance and disease risk. We treat both adult populations and breeding grounds using public-health-grade fogging and larviciding.',
-      commonSigns: 'Visible swarming at dusk, stagnant water nearby, frequent bites.',
-      treatment: 'ULV fogging, larviciding of stagnant water and residual wall treatment.',
-      featured: true,
-      order: 4,
-    },
-    {
-      slug: 'bed-bugs',
-      name: 'Bed Bugs',
-      shortDescription: 'Thorough inspection-led treatment for homes, hotels and hostels.',
-      description:
-        'Bed bugs travel in luggage and furniture and multiply quickly once indoors. After a detailed inspection, our specialists treat mattresses, furniture and voids with residual and dust formulations, with a follow-up visit.',
-      commonSigns: 'Small blood spots on linen, bite marks, a sweet musty smell.',
-      treatment: 'Residual liquid treatment, mattress/furniture treatment and a 2-3 week follow-up.',
-      featured: true,
-      order: 5,
-    },
-    {
-      slug: 'ants',
-      name: 'Ants',
-      shortDescription: 'Nest-level treatment that stops colonies returning.',
-      description:
-        'Visible ants are often a sign of a larger nest nearby. We locate and treat nests directly and rotate insecticides for consistently effective control.',
-      commonSigns: 'Visible trails, small nest mounds, activity near food sources.',
-      treatment: 'Surface spraying, nest treatment and alternating insecticide classes.',
-      featured: false,
-      order: 6,
-    },
-    {
-      slug: 'flies',
-      name: 'Flies',
-      shortDescription: 'Spray, bait and trap combinations for lasting fly control.',
-      description:
-        'Flies breed fast around waste and food-handling areas. We combine targeted spraying, baiting and fly traps to bring numbers down quickly.',
-      commonSigns: 'Clusters near bins or drains, frequent indoor sightings.',
-      treatment: 'Residual spraying, bait stations and strategically placed fly traps.',
-      featured: false,
-      order: 7,
-    },
-    {
-      slug: 'birds',
-      name: 'Bird Control',
-      shortDescription: 'Humane deterrents that keep nesting birds off your property.',
-      description:
-        'Pigeons and other birds damage facades and create hygiene hazards. We use humane netting, spikes and scare devices to keep ledges and rooftops bird-free.',
-      commonSigns: 'Nesting material on ledges, droppings, roosting at dusk.',
-      treatment: 'Anti-roosting spikes, netting and sticky gels.',
-      featured: false,
-      order: 8,
-    },
-  ];
+  const pests = loadData('pests.json');
 
   for (const pest of pests) {
     await prisma.pest.upsert({
       where: { slug: pest.slug },
-      update: {},
-      create: { ...pest, status: ContentStatus.PUBLISHED },
+      update: pest,
+      create: pest,
     });
   }
 
@@ -236,80 +157,13 @@ async function seedPests() {
 }
 
 async function seedServices() {
-  const services = [
-    {
-      slug: 'general-pest-management',
-      name: 'General Pest Management',
-      type: ServiceType.GENERAL,
-      shortDescription: 'Comprehensive, scheduled pest management for homes and businesses.',
-      description:
-        'Our General Pest Management programme covers cockroaches, rodents, ants, flies and other common pests with a structured treatment and inspection schedule.',
-      features: ['Scheduled inspections', 'Eco-friendly chemicals', 'Free call-backs between visits'],
-      featured: true,
-      order: 1,
-    },
-    {
-      slug: 'anti-termite-treatment',
-      name: 'Anti-Termite Treatment',
-      type: ServiceType.GENERAL,
-      shortDescription: 'Pre and post-construction termite treatment with a written guarantee.',
-      description:
-        'We provide soil treatment during construction and chemical barrier treatment for existing buildings, with up to a 10-year guarantee on pre-construction work.',
-      features: ['10-year guarantee (pre-construction)', '5-year warranty (post-construction)', 'ISI-recommended chemicals'],
-      featured: true,
-      order: 2,
-    },
-    {
-      slug: 'residential-pest-control',
-      name: 'Residential Pest Control',
-      type: ServiceType.RESIDENTIAL,
-      shortDescription: 'Family-safe pest control plans for apartments, villas and homes.',
-      description:
-        'Tailored treatment plans for households that keep your family safe while dealing with cockroaches, termites, mosquitoes, ants and rodents.',
-      features: ['Child & pet-safe formulations', 'Flexible AMC plans', 'Same-week scheduling'],
-      featured: true,
-      order: 3,
-    },
-    {
-      slug: 'commercial-pest-control',
-      name: 'Commercial Pest Control',
-      type: ServiceType.COMMERCIAL,
-      shortDescription: 'Compliance-ready pest management for offices, hotels and factories.',
-      description:
-        'Protect customer satisfaction, hygiene standards and compliance audits with a dedicated commercial pest management plan for your facility.',
-      features: ['Audit & compliance documentation', 'Night & off-hour servicing', 'Dedicated account manager'],
-      featured: true,
-      order: 4,
-    },
-    {
-      slug: 'fumigation-services',
-      name: 'Fumigation Services',
-      type: ServiceType.COMMERCIAL,
-      shortDescription: 'Fumigation for food products, agri-commodities and export containers.',
-      description:
-        'Certified fumigation services for warehouses, food products, agricultural commodities and export containers, carried out by trained applicators.',
-      features: ['Export container fumigation', 'Certified applicators', 'Documentation for compliance'],
-      featured: false,
-      order: 5,
-    },
-    {
-      slug: 'bird-control',
-      name: 'Bird Control',
-      type: ServiceType.COMMERCIAL,
-      shortDescription: 'Humane bird-proofing for rooftops, ledges and facades.',
-      description:
-        'A combination of netting, anti-roosting spikes and scare devices to keep birds off commercial facades and rooftops without harming them.',
-      features: ['Humane deterrents', 'Netting & spikes installation', 'Facade-safe application'],
-      featured: false,
-      order: 6,
-    },
-  ];
+  const services = loadData('services.json');
 
   for (const service of services) {
     await prisma.service.upsert({
       where: { slug: service.slug },
-      update: {},
-      create: { ...service, status: ContentStatus.PUBLISHED },
+      update: service,
+      create: service,
     });
   }
 
