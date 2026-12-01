@@ -10,4 +10,17 @@ coverage/
 .vscode/
 .idea/
 postgres-data/
-api/uploads/
+
+
+# Deployment-only files — server/infra specifics, not part of the app itself.
+DEPLOY.md
+docker-compose.yml
+docker-compose.*.yml
+Dockerfile
+**/Dockerfile
+.dockerignore
+**/.dockerignore
+docker-entrypoint.sh
+**/docker-entrypoint.sh
+nginx-host/
+**/nginx.conf

@@ -25,11 +25,13 @@ export function Footer() {
 
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="mb-4 inline-flex items-center gap-2 rounded-xl bg-white p-2 shadow-lg">
-            {logoSrc && <img src={logoSrc} alt={settings?.siteName} className="h-12 w-auto" />}
-          </div>
-          <p className="font-heading text-lg font-bold text-white">{settings?.siteName || 'Pest Care India'}</p>
-          <p className="mt-1 text-sm text-slate-400">{settings?.tagline}</p>
+          <Link to="/" className="inline-block transition-opacity hover:opacity-90">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-xl bg-white p-3 shadow-lg">
+              {logoSrc && <img src={logoSrc} alt={settings?.siteName} className="h-20 w-auto" />}
+            </div>
+            <p className="font-heading text-lg font-bold text-white">{settings?.siteName || 'Pest Care India'}</p>
+            <p className="mt-1 text-sm text-slate-400">{settings?.tagline}</p>
+          </Link>
           {socialLinks.length > 0 && (
             <div className="mt-5 flex gap-2">
               {socialLinks.map(([key, { label, Icon }]) => (

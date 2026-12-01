@@ -10,6 +10,7 @@ import { getSitemap, getRobots } from './controllers/sitemap.controller.js';
 import { notFoundHandler, errorHandler } from './middlewares/errorHandler.js';
 
 export const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(

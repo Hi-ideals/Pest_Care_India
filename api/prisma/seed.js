@@ -58,7 +58,7 @@ async function seedSiteSettings() {
       faviconUrl: '/uploads/favicon.png',
       phonePrimary: '9880366731',
       phoneSecondary: '9611669171',
-      email: 'care@pestcareindia.in',
+      email: 'ppestcareindia@gmail.com',
       whatsappNumber: '919880366731',
       address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
       city: 'Bengaluru',

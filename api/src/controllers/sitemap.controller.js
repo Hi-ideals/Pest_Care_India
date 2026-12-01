@@ -2,7 +2,19 @@ import { prisma } from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { env } from '../config/env.js';
 
-const STATIC_PATHS = ['/', '/about', '/contact', '/pests', '/services', '/locations', '/blog', '/book-a-survey'];
+const STATIC_PATHS = [
+  '/',
+  '/about',
+  '/contact',
+  '/pests',
+  '/services',
+  '/locations',
+  '/blog',
+  '/gallery',
+  '/our-process',
+  '/amc',
+  '/book-a-survey',
+];
 
 function urlEntry(loc, lastmod) {
   return `  <url>\n    <loc>${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod.toISOString()}</lastmod>` : ''}\n  </url>`;

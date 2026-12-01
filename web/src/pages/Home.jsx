@@ -47,15 +47,6 @@ export default function Home() {
       <HeroBanner banners={banners?.items || []} />
       <StatsSection stats={stats?.items || []} />
 
-      {page?.content?.introHeading && (
-        <section className="section">
-          <Container className="max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-brand-blue-dark">{page.content.introHeading}</h2>
-            <p className="mt-4 text-slate-600">{page.content.introBody}</p>
-          </Container>
-        </section>
-      )}
-
       <section className="section bg-slate-50">
         <Container>
           <SectionHeading
