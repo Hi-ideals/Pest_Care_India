@@ -34,7 +34,14 @@ export default function Contact() {
                   <a href={`tel:${settings.phonePrimary}`} className="font-semibold text-brand-blue">
                     {settings.phonePrimary}
                   </a>
-                  {settings?.phoneSecondary && `, ${settings.phoneSecondary}`}
+                  {settings?.phoneSecondary && (
+                    <>
+                      ,{' '}
+                      <a href={`tel:${settings.phoneSecondary}`} className="font-semibold text-brand-blue">
+                        {settings.phoneSecondary}
+                      </a>
+                    </>
+                  )}
                 </p>
               )}
               {settings?.email && (
