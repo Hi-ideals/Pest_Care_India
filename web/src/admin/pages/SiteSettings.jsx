@@ -28,7 +28,7 @@ const FIELD_GROUPS = [
     fields: [
       ['phonePrimary', 'Primary Phone', 'text'],
       ['phoneSecondary', 'Secondary Phone', 'text'],
-      ['whatsappNumber', 'WhatsApp Number', 'text', 'Include country code, e.g. 919880366731'],
+      ['whatsappNumber', 'WhatsApp Number', 'text', 'Include country code, e.g. 916364469651'],
       ['email', 'Email', 'text'],
       ['address', 'Address', 'textarea'],
       ['city', 'City', 'text'],

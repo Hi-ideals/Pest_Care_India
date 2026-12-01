@@ -49,17 +49,21 @@ async function seedUsers() {
 async function seedSiteSettings() {
   await prisma.siteSetting.upsert({
     where: { id: 'singleton' },
-    update: {},
+    update: {
+      phonePrimary: '6364469651',
+      phoneSecondary: null,
+      whatsappNumber: '916364469651',
+    },
     create: {
       id: 'singleton',
       siteName: 'Pest Care India',
       tagline: 'Total Freedom From Pests!',
       logoUrl: '/uploads/logo.png',
       faviconUrl: '/uploads/favicon.png',
-      phonePrimary: '9880366731',
-      phoneSecondary: '9611669171',
+      phonePrimary: '6364469651',
+      phoneSecondary: null,
       email: 'ppestcareindia@gmail.com',
-      whatsappNumber: '919880366731',
+      whatsappNumber: '916364469651',
       address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
       city: 'Bengaluru',
       state: 'Karnataka',
@@ -314,7 +318,7 @@ async function seedServices() {
 
 async function seedLocations() {
   const locations = [
-    { slug: 'bengaluru', name: 'Bengaluru', state: 'Karnataka', address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001', phone: '9880366731', featured: true, order: 1 },
+    { slug: 'bengaluru', name: 'Bengaluru', state: 'Karnataka', address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001', phone: '6364469651', featured: true, order: 1 },
     { slug: 'chennai', name: 'Chennai', state: 'Tamil Nadu', featured: true, order: 2 },
     { slug: 'hyderabad', name: 'Hyderabad', state: 'Telangana', featured: true, order: 3 },
     { slug: 'mumbai', name: 'Mumbai', state: 'Maharashtra', featured: false, order: 4 },
@@ -324,7 +328,7 @@ async function seedLocations() {
   for (const location of locations) {
     await prisma.location.upsert({
       where: { slug: location.slug },
-      update: {},
+      update: { phone: location.phone },
       create: {
         ...location,
         description: `Pest Care India provides residential and commercial pest control services across ${location.name} and surrounding areas.`,
