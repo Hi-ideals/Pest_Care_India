@@ -477,9 +477,27 @@ async function seedPages() {
       slug: 'about',
       title: 'About Us',
       content: {
-        heading: 'Effective, Eco-Friendly, Advanced Solutions',
+        heading: 'Your Best Defence Against Pests',
+        tagline: 'Total Freedom From Pests!',
         body:
-          'Pest Care India has spent over a decade helping homes and businesses build pest-free environments. Our team of trained professionals combines research-led methods with a strong focus on customer satisfaction, hygiene and safety.',
+          'Pest Care India brings global pest control standards to your doorstep in India. We deliver effective, eco-friendly solutions that ensure a pest-free environment — whether at home or at the workplace. Powered by decades of experience and a strong focus on research and development, we introduce better, more effective pest management solutions at a lower cost. Our comprehensive programmes have helped customers build pest-free environments, indoors and outdoors, at work and at home.',
+        missionTitle: 'Pest-Free Business & Home Environments',
+        missionBody:
+          'Pests are as harmful to business as they are to health. Left unchecked, infestations cost the hospitality, retail, healthcare and tourism industries heavily in customer satisfaction, goodwill and lost business. Our team of trained professionals helps you maintain hygiene, avoid contamination and protect your reputation at all times.',
+        whyChooseUs: [
+          { title: 'Decades of Expertise', description: 'Innovations from several decades of experience and continuous research & development, so you get better pest control at a lower cost.' },
+          { title: 'Specialised Equipment', description: 'Our technicians know exactly where to look for hidden entry points, using specialised equipment to root out even the toughest infestations.' },
+          { title: 'Guaranteed Termite Protection', description: 'Pre-construction anti-termite treatment comes with a 10-year guarantee; post-construction treatment with a 5-year warranty certificate.' },
+          { title: 'Eco-Friendly & Safe', description: 'Odourless, environment-safe treatments that are safe for your family, employees and customers, every time.' },
+        ],
+        guarantee: {
+          title: 'Our Termite Guarantee',
+          preYears: 10,
+          postYears: 5,
+          body:
+            "Termites can feed on a building for 3–5 years before you even notice. That's why every anti-termite treatment from Pest Care India is proven, tested, and backed by a written guarantee certificate.",
+        },
+        industries: ['Hospitality & Hotels', 'Retail & Warehousing', 'Healthcare & Hospitals', 'Tourism', 'Corporate Offices', 'Residential Homes'],
       },
       metaTitle: 'About Pest Care India',
       metaDescription: 'Learn about Pest Care India, our methodology, and why businesses and homeowners trust us for pest control.',
@@ -494,12 +512,55 @@ async function seedPages() {
       metaTitle: 'Contact Pest Care India',
       metaDescription: 'Contact Pest Care India for a free pest control survey, quote or service enquiry.',
     },
+    {
+      slug: 'our-process',
+      title: 'Our Process',
+      content: {
+        heading: 'How Pest Care India Works, Start to Finish',
+        intro: 'Every service follows the same disciplined process — not a one-time spray and hope.',
+        steps: [
+          { title: 'Full Property Survey', description: 'We carry out a complete survey of your premises, with special emphasis on infested or at-risk areas, before any treatment begins.' },
+          { title: 'Basic Treatment', description: 'Targeted treatment is carried out for the exact pests identified — rodents, flying insects, crawling insects, termites or others — using the right method for each.' },
+          { title: 'Control Treatments', description: 'Follow-through control treatments are applied against the identified infestation at every location on your premises, for the full duration of your contract.' },
+          { title: 'Routine Check-Ups', description: 'Our field supervisors carry out regular check-up routines to confirm every affected area has been properly treated, taking further action if needed.' },
+          { title: 'Free Call-Backs, Anytime', description: "If you're not fully satisfied between scheduled visits, call us back at any time during your contract period at no extra charge." },
+        ],
+        commitment: 'We discharge every service in line with the agreed scope of work, and stand by the results with free call-backs throughout your contract period.',
+      },
+      metaTitle: 'Our Process | Pest Care India',
+      metaDescription: 'See the full, disciplined process behind every Pest Care India service — from survey to free call-backs.',
+    },
+    {
+      slug: 'amc',
+      title: 'AMC Plans',
+      content: {
+        heading: 'Annual Maintenance Contracts (AMC)',
+        intro: 'Keep your property protected year-round with a scheduled maintenance plan, instead of reacting to infestations after they appear.',
+        included: [
+          'A full survey of your premises before treatment begins',
+          'Scheduled basic & control treatments for the pests covered under your plan',
+          'Routine check-ups by our field supervisors',
+          'Free call-backs anytime during your contract period',
+        ],
+        coverageOptions: ['Rodents', 'Crawling Insects', 'Flying Insects', 'Termites', 'Custom / Other Pests'],
+        paymentNote: 'Payment is split across simple milestones — after the first treatment, then at agreed intervals through your contract term — rather than one large upfront amount.',
+        cta: "Request a custom AMC quote for your home or business — our team will tailor a plan and pricing to your property.",
+      },
+      metaTitle: 'Annual Maintenance Contracts (AMC) | Pest Care India',
+      metaDescription: "Explore Pest Care India's Annual Maintenance Contract plans for year-round pest protection.",
+    },
   ];
 
   for (const page of pages) {
     await prisma.page.upsert({
       where: { slug: page.slug },
-      update: {},
+      update: {
+        title: page.title,
+        content: page.content,
+        metaTitle: page.metaTitle,
+        metaDescription: page.metaDescription,
+        status: ContentStatus.PUBLISHED,
+      },
       create: { ...page, status: ContentStatus.PUBLISHED },
     });
   }
