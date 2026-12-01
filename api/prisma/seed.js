@@ -63,7 +63,7 @@ async function seedSiteSettings() {
     phonePrimary: '6364469651',
     phoneSecondary: '7676537903',
     email: 'ppestcareindia@gmail.com',
-    whatsappNumber: '916364469651',
+    whatsappNumber: '917676537903',
     address: '# 37, Brigade Road, M.G. Road, Bengaluru - 560001',
     city: 'Bengaluru',
     state: 'Karnataka',
