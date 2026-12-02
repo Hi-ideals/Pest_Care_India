@@ -129,12 +129,19 @@ export function Header() {
           </NavLink>
 
           {items
-            .filter((i) => !['home', 'pests', 'about us'].includes(i.label.toLowerCase()) && i.label.toLowerCase() !== 'services')
+            .filter((i) => !['home', 'pests', 'about us', 'contact'].includes(i.label.toLowerCase()) && i.label.toLowerCase() !== 'services')
             .map((item) => (
               <NavLink key={item.id} to={item.url} className={({ isActive }) => navLinkClass(isActive)}>
                 {item.label}
               </NavLink>
             ))}
+
+          <NavLink to="/careers" className={({ isActive }) => navLinkClass(isActive)}>
+            Careers
+          </NavLink>
+          <NavLink to="/contact" className={({ isActive }) => navLinkClass(isActive)}>
+            Contact
+          </NavLink>
 
           <Link to="/book-a-survey" className="btn-primary px-6! py-2.5! text-sm!">
             Book a Survey
@@ -210,6 +217,9 @@ export function Header() {
             </NavLink>
             <NavLink to="/blog" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
               Blog
+            </NavLink>
+            <NavLink to="/careers" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
+              Careers
             </NavLink>
             <NavLink to="/contact" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
               Contact
