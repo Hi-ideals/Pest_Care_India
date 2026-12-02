@@ -30,7 +30,7 @@ export default function LocationsList() {
                   to={`/locations/${location.slug}`}
                   className="group overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
                 >
-                  <div className="h-36 w-full overflow-hidden bg-slate-50">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-slate-50">
                     <LazyImage
                       src={assetUrl(location.image)}
                       alt={location.name}

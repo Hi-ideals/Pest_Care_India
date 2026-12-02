@@ -42,7 +42,7 @@ export default function LocationDetail() {
 
           <div className="grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <div className="mb-6 h-56 w-full overflow-hidden rounded-xl bg-slate-50 sm:h-72">
+              <div className="mb-6 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
                 <LazyImage src={assetUrl(location.image)} alt={location.name} className="h-full w-full object-cover" />
               </div>
 
