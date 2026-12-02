@@ -49,6 +49,14 @@ enum LeadSource {
   OTHER
 }
 
+enum ApplicationStatus {
+  NEW
+  REVIEWED
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
 // ---------------------------------------------------------------------------
 // Auth / Users
 // ---------------------------------------------------------------------------
@@ -423,6 +431,23 @@ model Lead {
   updatedAt DateTime @updatedAt
 
   @@map("leads")
+}
+
+model JobApplication {
+  id         String            @id @default(cuid())
+  name       String
+  email      String
+  phone      String
+  position   String
+  experience String?
+  message    String?
+  resumeUrl  String?
+  status     ApplicationStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("job_applications")
 }
 
 model LeadNote {

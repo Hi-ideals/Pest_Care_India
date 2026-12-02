@@ -18,6 +18,7 @@ const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const About = lazy(() => import('./pages/About.jsx'));
 const OurProcess = lazy(() => import('./pages/OurProcess.jsx'));
 const Amc = lazy(() => import('./pages/Amc.jsx'));
+const Careers = lazy(() => import('./pages/Careers.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
 const BookASurvey = lazy(() => import('./pages/BookASurvey.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
@@ -25,6 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 const AdminLogin = lazy(() => import('./admin/pages/Login.jsx'));
 const AdminDashboard = lazy(() => import('./admin/pages/Dashboard.jsx'));
 const AdminLeads = lazy(() => import('./admin/pages/LeadsAdmin.jsx'));
+const AdminCareers = lazy(() => import('./admin/pages/CareersAdmin.jsx'));
 const AdminPests = lazy(() => import('./admin/pages/Pests.jsx'));
 const AdminServices = lazy(() => import('./admin/pages/Services.jsx'));
 const AdminLocations = lazy(() => import('./admin/pages/Locations.jsx'));
@@ -52,6 +54,7 @@ export default function App() {
 
             <Route element={<ProtectedRoute roles={['SUPER_ADMIN', 'SALES']} />}>
               <Route path="leads" element={<AdminLeads />} />
+              <Route path="careers" element={<AdminCareers />} />
             </Route>
 
             <Route element={<ProtectedRoute roles={['SUPER_ADMIN', 'EDITOR']} />}>
@@ -92,6 +95,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/our-process" element={<OurProcess />} />
           <Route path="/amc" element={<Amc />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/book-a-survey" element={<BookASurvey />} />
           <Route path="*" element={<NotFound />} />

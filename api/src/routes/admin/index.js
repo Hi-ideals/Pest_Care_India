@@ -14,6 +14,7 @@ import menuRoutes from './menu.routes.js';
 import mediaRoutes from './media.routes.js';
 import userRoutes from './user.routes.js';
 import leadRoutes from './lead.routes.js';
+import careerRoutes from './career.routes.js';
 import dashboardRoutes from './dashboard.routes.js';
 
 const router = Router();
@@ -33,6 +34,7 @@ router.use('/menus', menuRoutes);
 router.use('/media', mediaRoutes);
 router.use('/users', userRoutes);
 router.use('/leads', leadRoutes);
+router.use('/careers', careerRoutes);
 router.use('/dashboard', dashboardRoutes);
 
 export default router;

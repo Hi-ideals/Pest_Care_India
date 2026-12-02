@@ -1,8 +1,9 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 async function request(path, options = {}) {
+  const isFormData = options.body instanceof FormData;
   const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
+    headers: isFormData ? undefined : { 'Content-Type': 'application/json' },
     ...options,
   });
 
@@ -27,4 +28,5 @@ function toQueryString(params = {}) {
 export const api = {
   get: (path, params) => request(`${path}${toQueryString(params)}`),
   post: (path, data) => request(path, { method: 'POST', body: JSON.stringify(data) }),
+  postForm: (path, formData) => request(path, { method: 'POST', body: formData }),
 };

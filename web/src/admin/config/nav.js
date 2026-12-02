@@ -15,6 +15,7 @@ import {
   Settings,
   Users,
   Inbox,
+  Briefcase,
 } from 'lucide-react';
 
 // Shared color tints so the sidebar, dashboard tiles and page headers all
@@ -39,6 +40,7 @@ export const TINTS = {
 export const NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, roles: ['SUPER_ADMIN', 'EDITOR', 'SALES'], end: true, tint: 'indigo' },
   { to: '/admin/leads', label: 'Leads', icon: Inbox, roles: ['SUPER_ADMIN', 'SALES'], tint: 'blue' },
+  { to: '/admin/careers', label: 'Job Applications', icon: Briefcase, roles: ['SUPER_ADMIN', 'SALES'], tint: 'teal' },
   { to: '/admin/pests', label: 'Pests', icon: Bug, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'red' },
   { to: '/admin/services', label: 'Services', icon: Wrench, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'blue' },
   { to: '/admin/locations', label: 'Locations', icon: MapPin, roles: ['SUPER_ADMIN', 'EDITOR'], tint: 'green' },

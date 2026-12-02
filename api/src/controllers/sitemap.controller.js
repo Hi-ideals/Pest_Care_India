@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   '/gallery',
   '/our-process',
   '/amc',
+  '/careers',
   '/book-a-survey',
 ];
 

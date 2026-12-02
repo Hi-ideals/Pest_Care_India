@@ -39,3 +39,27 @@ export async function sendLeadNotification(lead) {
     console.log('[mailer] SMTP not configured, logged lead notification instead of sending:', info.message);
   }
 }
+
+export async function sendJobApplicationNotification(application, resumePath) {
+  const to = env.leadNotificationEmail;
+  if (!to) return;
+
+  const info = await transport.sendMail({
+    from: env.smtp.from,
+    to,
+    subject: `New job application: ${application.name} — ${application.position}`,
+    text: [
+      `Name: ${application.name}`,
+      `Position: ${application.position}`,
+      `Phone: ${application.phone}`,
+      `Email: ${application.email}`,
+      `Experience: ${application.experience || '-'}`,
+      `Message: ${application.message || '-'}`,
+    ].join('\n'),
+    attachments: resumePath ? [{ filename: 'resume.pdf', path: resumePath }] : undefined,
+  });
+
+  if (!env.smtp.host) {
+    console.log('[mailer] SMTP not configured, logged job application notification instead of sending:', info.message);
+  }
+}

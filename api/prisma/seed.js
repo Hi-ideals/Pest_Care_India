@@ -126,8 +126,9 @@ async function seedMenus() {
     { id: 'footer-2', label: 'Services', url: '/services', order: 4 },
     { id: 'footer-3', label: 'Locations', url: '/locations', order: 5 },
     { id: 'footer-4', label: 'Blog', url: '/blog', order: 6 },
-    { id: 'footer-5', label: 'Book a Survey', url: '/book-a-survey', order: 7 },
-    { id: 'footer-6', label: 'Contact', url: '/contact', order: 8 },
+    { id: 'footer-careers', label: 'Careers', url: '/careers', order: 7 },
+    { id: 'footer-5', label: 'Book a Survey', url: '/book-a-survey', order: 8 },
+    { id: 'footer-6', label: 'Contact', url: '/contact', order: 9 },
   ];
 
   for (const { id, ...item } of footerItems) {
