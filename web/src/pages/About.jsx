@@ -163,31 +163,6 @@ export default function About() {
         </section>
       )}
 
-      {/* Termite guarantee banner */}
-      {guarantee && (
-        <section className="section relative overflow-hidden bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white">
-          <ShieldCheck className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 text-white/5" aria-hidden="true" />
-          <Container className="relative">
-            <div className="grid items-center gap-10 lg:grid-cols-3">
-              <Reveal variant="left" className="lg:col-span-2">
-                <h2 className="font-heading text-2xl font-bold sm:text-3xl">{guarantee.title}</h2>
-                <p className="mt-4 max-w-2xl text-blue-100">{guarantee.body}</p>
-              </Reveal>
-              <div className="flex justify-center gap-8 lg:justify-end">
-                <Reveal variant="scale" delay={0.1} className="text-center">
-                  <p className="font-heading text-5xl font-extrabold text-brand-orange">{guarantee.preYears}</p>
-                  <p className="mt-1 text-sm text-blue-100">Years — Pre-Construction</p>
-                </Reveal>
-                <Reveal variant="scale" delay={0.22} className="text-center">
-                  <p className="font-heading text-5xl font-extrabold text-brand-orange">{guarantee.postYears}</p>
-                  <p className="mt-1 text-sm text-blue-100">Years — Post-Construction</p>
-                </Reveal>
-              </div>
-            </div>
-          </Container>
-        </section>
-      )}
-
       {/* Industries served */}
       {industries.length > 0 && (
         <section className="section">
@@ -215,6 +190,31 @@ export default function About() {
                   </Reveal>
                 );
               })}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Termite guarantee banner */}
+      {guarantee && (
+        <section className="section relative overflow-hidden bg-gradient-to-r from-brand-blue-dark to-brand-blue text-white">
+          <ShieldCheck className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 text-white/5" aria-hidden="true" />
+          <Container className="relative">
+            <div className="grid items-center gap-10 lg:grid-cols-3">
+              <Reveal variant="left" className="lg:col-span-2">
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl">{guarantee.title}</h2>
+                <p className="mt-4 max-w-2xl text-blue-100">{guarantee.body}</p>
+              </Reveal>
+              <div className="flex justify-center gap-8 lg:justify-end">
+                <Reveal variant="scale" delay={0.1} className="text-center">
+                  <p className="font-heading text-5xl font-extrabold text-brand-orange">{guarantee.preYears}</p>
+                  <p className="mt-1 text-sm text-blue-100">Years — Pre-Construction</p>
+                </Reveal>
+                <Reveal variant="scale" delay={0.22} className="text-center">
+                  <p className="font-heading text-5xl font-extrabold text-brand-orange">{guarantee.postYears}</p>
+                  <p className="mt-1 text-sm text-blue-100">Years — Post-Construction</p>
+                </Reveal>
+              </div>
             </div>
           </Container>
         </section>
