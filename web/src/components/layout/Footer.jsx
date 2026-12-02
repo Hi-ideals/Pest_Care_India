@@ -52,7 +52,7 @@ export function Footer() {
 
         <div>
           <h3 className="mb-4 font-heading text-sm font-bold uppercase tracking-wide text-white">Quick Links</h3>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
             {items.map((item) => (
               <li key={item.id}>
                 <Link to={item.url} className="transition-colors hover:text-brand-orange">
