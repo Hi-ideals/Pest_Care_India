@@ -111,19 +111,19 @@ export default function About() {
       {content.missionTitle && (
         <section className="section">
           <Container>
-            <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-slate-50 p-8 lg:grid-cols-5 lg:p-12">
-              <Reveal variant="right" className="lg:order-2 lg:col-span-3">
-                <h2 className="text-2xl font-bold text-brand-blue-dark sm:text-3xl">{content.missionTitle}</h2>
-                <p className="mt-4 text-slate-600">{content.missionBody}</p>
-              </Reveal>
+            <div className="grid items-start gap-10 overflow-hidden rounded-3xl bg-slate-50 p-8 lg:grid-cols-5 lg:p-12">
               <Reveal variant="zoom" delay={0.1} className="lg:order-1 lg:col-span-2">
-                <div className="mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-2xl shadow-lg">
+                <div className="mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl shadow-xl">
                   <LazyImage
                     src={assetUrl('/uploads/service-fumigation-services.jpg')}
                     alt="Pest Care India fumigation treatment"
                     className="h-full w-full object-cover"
                   />
                 </div>
+              </Reveal>
+              <Reveal variant="right" className="lg:order-2 lg:col-span-3 lg:pt-6">
+                <h2 className="text-2xl font-bold text-brand-blue-dark sm:text-3xl">{content.missionTitle}</h2>
+                <p className="mt-4 text-slate-600">{content.missionBody}</p>
               </Reveal>
             </div>
           </Container>
