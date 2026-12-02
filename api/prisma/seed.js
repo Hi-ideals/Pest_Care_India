@@ -119,6 +119,12 @@ async function seedMenus() {
     });
   }
 
+  // One-time cleanup: these were created with random ids by a one-off script
+  // before footer-process/footer-amc existed as fixed ids, leaving duplicates.
+  await prisma.menuItem.deleteMany({
+    where: { id: { in: ['cmx2xaxzi000ktypvfjoiecm5', 'cmx2xaxzj000mtypvmu8ym4xs'] } },
+  });
+
   const footerItems = [
     { id: 'footer-1', label: 'About Us', url: '/about', order: 1 },
     { id: 'footer-process', label: 'Our Process', url: '/our-process', order: 2 },
